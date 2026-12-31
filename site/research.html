@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond visible light · Iviwe Booi</title>
+<link rel="stylesheet" href="styles.css?v=2027">
+<style>
+main{max-width:1020px;margin:auto;padding:36px 6% 100px}
+main a{color:var(--lime);font-size:14px}
+.byline{margin:74px 0 22px;line-height:1.7;color:var(--lime)}
+main h1{font-size:clamp(44px,7vw,90px);letter-spacing:-.055em;white-space:normal;line-height:1.03}
+main h2{font-size:clamp(27px,4vw,40px);letter-spacing:-.035em;margin:44px 0 16px}
+main p{max-width:68ch;font-size:17px;line-height:1.65;color:#c3c8bc;margin:14px 0}
+main .lead{font-size:clamp(20px,3vw,27px);color:var(--text);margin:25px 0 44px;line-height:1.45}
+table{width:100%;border-collapse:collapse;text-align:left;margin:26px 0;font-size:16px;line-height:1.55}
+th,td{padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--lime);font-weight:500;width:28%}
+caption{text-align:left;padding-bottom:14px;border-bottom:1px solid var(--lime);font-size:20px}
+aside{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}
+aside p{font-size:15px}
+</style>
+</head>
+<body><main>
+<a href="index.html#hsgan">← Back to selected work</a>
+<p class="eyebrow byline">IVIWE BOOI &nbsp; / &nbsp; UCT BIOINFORMATICS HONOURS &nbsp; / &nbsp; OCTOBER 2026</p>
+<h1>Beyond <span class="accent">visible light.</span></h1>
+<p class="lead">How much information about light reflected by skin can a neural network recover from just a few image channels?</p>
+<p>A conventional camera records red, green and blue. A hyperspectral camera measures many narrower bands of light, revealing differences that can disappear in an ordinary photograph. These cameras are expensive, so I wanted to know how closely a model could estimate those measurements.</p>
+<h2>Two ways to test the model</h2>
+<p>I used the Hyper-Skin dataset to evaluate HSGAN, a neural network that estimates a spectrum at each pixel. For visible light, I gave it a three-channel RGB image. For near-infrared light, I used a separate four-channel multispectral input. I compared each prediction with a hyperspectral reference image.</p>
+<h2>Were the pixels lined up?</h2>
+<p>Imagine comparing a pixel on someone’s cheek with a pixel on their forehead. Even a good prediction could look wrong. I found that the visible-light reference images and RGB inputs had different orientations. Correcting the rotation and reflection improved every visible-light measure I tracked.</p>
+<h2>Did more training help?</h2>
+<p>The first training stage taught the model to reconstruct the measurements directly. In the second stage, another network judged the reconstructions and pushed the model to make them look more realistic.</p>
+<table><caption>How the second stage changed the results</caption>
+<tbody><tr><th scope="row">Visible light</th><td>After alignment, the first stage performed better on all five measures.</td></tr>
+<tr><th scope="row">Near-infrared</th><td>The second stage reduced average errors and improved the signal-to-noise score. It did slightly worse at preserving image structure and the shape of the spectrum.</td></tr></tbody></table>
+<p>That trade-off matters. A model can get closer to the measured brightness while doing a worse job of preserving how brightness varies across wavelengths.</p>
+<p>These findings apply to the Hyper-Skin experiments. They don’t establish how the model would perform on other cameras or datasets, or whether it could be used for clinical decisions.</p>
+<aside><span class="eyebrow accent">ORIGINAL DISSERTATION</span>
+<p><cite>Assessing HSGAN for Facial Skin Hyperspectral Reconstruction Using the Hyper-Skin Dataset: A Comparative Evaluation of Visible and Near-Infrared Reconstruction</cite></p>
+<p>Iviwe Booi · University of Cape Town · October 2026</p>
+<a class="button primary" href="mailto:booiiviwe4394@gmail.com?subject=Request%20for%20your%20HSGAN%20Honours%20dissertation&amp;body=Hi%20Iviwe%2C%0D%0A%0D%0AI%20read%20your%20research%20summary%20and%20would%20like%20to%20request%20a%20copy%20of%20your%20HSGAN%20dissertation.%0D%0A%0D%0AThank%20you%2C%0D%0A">Request the full paper <span aria-hidden="true">↗</span></a>
+<p>Opens a draft in your email app. You can also write to booiiviwe4394@gmail.com.</p></aside>
+</main></body></html>
