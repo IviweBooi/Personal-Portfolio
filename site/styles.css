@@ -75,3 +75,15 @@
 @media(max-width:700px){.moment-card.moment-wide{flex-basis:90%}.moment-wide>div{height:270px}}
 /* Real project screenshots, framed consistently with the featured weather app. */
 .additional-projects{margin-top:36px}.screenshot-cover{height:auto!important;aspect-ratio:1.48;isolation:isolate}.screenshot-cover .browser-window{width:84%;left:8%;top:17%;height:auto;background:#161b25;transform:rotate(-4deg);border-width:4px;box-shadow:0 24px 45px #0004}.screenshot-cover .browser-window img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}.screenshot-cover:nth-child(even) .browser-window,.chill-visual .browser-window{transform:rotate(3deg)}.screenshot-cover:hover .browser-window,.screenshot-cover:focus-visible .browser-window{transform:rotate(0) translateY(-5px) scale(1.025)}.screenshot-cover .visual-caption{display:none}.screenshot-cover .browser-chrome{padding:8px 10px;font-size:7px}.pdf-visual{background:#dce6ef;color:#243a51}.ai-visual{background:#bdd3be;color:#203c30}.venetic-visual{background:#d6c5ae;color:#443a2e}.chill-visual{background:#c9c7e5;color:#363455}.additional-projects .project-description h3{font-size:27px}.additional-projects .project-footer{gap:12px}@media(max-width:700px){.additional-projects{margin-top:24px}.screenshot-cover .visual-top{font-size:7px}.screenshot-cover .browser-chrome{padding:5px 7px;font-size:5px}.screenshot-cover .visual-caption{font-size:6px}.additional-projects .project-description h3{font-size:26px}}@media(prefers-reduced-motion:reduce){.screenshot-cover .browser-window{transition:none}}
+
+.studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px;margin-bottom:44px}
+.studies article{border-top:1px solid var(--lime);padding:27px 0 8px}
+.studies .eyebrow,.studies summary{color:var(--lime);font-size:11px}
+.studies h3{font-size:clamp(24px,2.5vw,34px);letter-spacing:-.04em;margin:18px 0 12px}
+.studies p:not(.eyebrow){color:#bbc3af;font-size:15px;line-height:1.7;max-width:56ch}
+.studies summary{cursor:pointer;padding:16px 0;font-size:14px}
+@media(max-width:700px){.studies{grid-template-columns:1fr;gap:16px}}
+
+#ivy{position:fixed;z-index:12;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:clamp(104px,9vw,146px);border-radius:50%;filter:drop-shadow(0 5px 8px #0005)}
+#ivy canvas{width:100%;height:auto;display:block}
+@media(max-width:700px){#ivy{width:76px;right:2px;bottom:max(4px,env(safe-area-inset-bottom))}}
