@@ -86,4 +86,4 @@
 
 #ivy{position:fixed;z-index:12;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:clamp(104px,9vw,146px);border-radius:50%;filter:drop-shadow(0 5px 8px #0005)}
 #ivy canvas{width:100%;height:auto;display:block}
-@media(max-width:700px){#ivy{width:76px;right:2px;bottom:max(4px,env(safe-area-inset-bottom))}}
+@media(max-width:700px){#ivy{width:86px;right:2px;bottom:max(4px,env(safe-area-inset-bottom))}}
