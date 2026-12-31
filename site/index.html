@@ -11,6 +11,7 @@
 <link rel="icon" href="assets/ib-favicon.svg?v=ib-1" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=ib-1" sizes="180x180">
 <link rel="stylesheet" href="styles.css?v=timeline"><script src="app.js?v=copy-2" defer></script>
+<link rel="stylesheet" href="ivy-chat.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -60,6 +61,33 @@
 <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">PROJECT NOTES</span><button id="close-dialog" aria-label="Close project details">×</button></div><p id="dialog-category" class="eyebrow"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><h3>The idea</h3><p id="dialog-idea"></p><h3>What’s inside</h3><ul id="dialog-features"></ul><div id="dialog-tags" class="tags"></div><div class="dialog-actions"><a id="dialog-live" class="button primary" target="_blank" rel="noopener noreferrer">Visit live site ↗</a><a id="dialog-source" class="text-link" target="_blank" rel="noopener noreferrer">Explore source code ↗</a></div></dialog>
 <dialog id="resume-dialog" aria-labelledby="resume-title"><div class="dialog-top"><span class="eyebrow">LET’S START A CONVERSATION</span><button class="dialog-close" data-close="resume-dialog" aria-label="Close résumé request">×</button></div><h2 id="resume-title">The next chapter<br>starts with <span class="accent">hello.</span></h2><p>Tell me a little about yourself and the opportunity. I’ll share my résumé with you directly.</p><form id="resume-form"><div class="form-row"><label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Alex Morgan"></label><label>Your email<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="alex@company.com"></label></div><label>Company or organisation <span>(optional)</span><input name="company" autocomplete="organization" maxlength="160" placeholder="Where you’re reaching out from"></label><label>A little context<textarea name="message" required maxlength="1500" rows="3" placeholder="I’d love to talk about…"></textarea></label><p class="form-note">This opens a prepared request in your email app. Review it and press send there.</p><button class="button primary" type="submit">Prepare email request <span>↗</span></button><button type="button" id="copy-request" class="text-link">Copy request instead <span>⧉</span></button><p id="request-status" role="status" aria-live="polite"></p></form></dialog>
 <dialog id="photo-dialog" aria-labelledby="photo-caption"><button class="dialog-close" data-close="photo-dialog" aria-label="Close photo">×</button><img id="large-photo" alt=""><p id="photo-caption"></p></dialog>
-<button id="ivy" type="button" aria-label="Pause Ivy’s animation"><canvas width="360" height="300" aria-hidden="true"></canvas></button>
+<button id="ivy" type="button" aria-label="Ask Ivy about Iviwe"><canvas width="360" height="300" aria-hidden="true"></canvas></button>
+<dialog id="ivy-panel" aria-labelledby="ivy-title">
+  <header><div id="ivy-face"></div><div><h2 id="ivy-title">Ivy</h2><small><span id="ivy-status" role="status">Local portfolio guide</span></small></div>
+    <button id="ivy-motion" type="button" title="Pause animation">Ⅱ</button>
+    <button id="ivy-reset" type="button" title="New conversation" aria-label="New conversation"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8 M3 4v6h6"/></svg></button>
+    <button id="ivy-close" type="button" title="Close" aria-label="Close Ivy"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div id="ivy-feed" tabindex="0" aria-label="Conversation">
+    <div role="log" aria-label="Messages" aria-live="polite" id="ivy-log"></div>
+    <aside id="ivy-eligibility" hidden>
+      By sending a question or choosing a prompt, you confirm you’re 18+ in South Africa and agree to share topic labels with Gemini.
+      <button type="button" id="ivy-local">Use local answers instead</button>
+    </aside>
+    <div id="ivy-options"></div>
+  </div>
+  <form id="ivy-form">
+    <div><input autocomplete="off" id="ivy-question" aria-label="Ask Ivy about Iviwe" placeholder="Ask about Iviwe…" maxlength="500" required>
+    <button type="submit" aria-label="Send question"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></div>
+    <details id="ivy-privacy">
+      <summary>Privacy</summary>
+      <p>Chat text stays in this tab. Reset clears it. Avoid sharing personal details. Email drafts open in your own app.</p>
+      <p id="ivy-notice">Gemini writes replies using topic labels and selected public portfolio facts. Google may review and retain those inputs and replies. AI can make mistakes. Check the linked sources. Our server uses a daily IP hash to limit usage. The next active day replaces the counters. <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Google’s terms</a></p>
+    </details>
+  </form>
+</dialog>
 <script src="ivy.js"></script>
+<script src="ivy-guide.js"></script>
+<script src="ivy-topics.js"></script>
+<script src="ivy-chat.js"></script>
 </body></html>
