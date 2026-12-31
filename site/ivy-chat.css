@@ -1,0 +1,83 @@
+#ivy-panel {
+  --edge:rgb(241 248 233 / 13%);
+  --glass:rgb(14 18 14 / 61%);
+  --shine:inset 0 1px 0 #ffffff17;
+  --mist:linear-gradient(130deg,#ffffff12,#ffffff04);
+  overflow:hidden;
+  position:fixed; inset:auto max(14px,2vw) max(14px,2vw) auto;
+  margin:0; padding:0; width:min(414px,calc(100vw - 28px));
+  height:min(626px,calc(100dvh - 28px));max-height:none;
+  border:1px solid #eaffd733; border-top-color:#f5ffed77; border-radius:28px;
+  background:
+    radial-gradient(ellipse 85% 44% at 0% 0%,#b9fa621f,transparent),
+    radial-gradient(ellipse 75% 36% at 100% 100%,#bcf57513,transparent),
+    linear-gradient(125deg,#ffffff0b 0%,transparent 46%),var(--glass);
+  -webkit-backdrop-filter:blur(16px) saturate(155%) brightness(78%);
+  backdrop-filter:blur(16px) saturate(155%) brightness(78%);
+  box-shadow:0 28px 85px #0009,0 4px 18px #0003,inset 0 1px 1px #ffffff29,inset 1px 0 1px #ffffff12; color:var(--text); font:15px/1.5 var(--body);
+}
+#ivy-panel[open]{display:flex;flex-direction:column;animation:none}
+#ivy-panel::backdrop{background:#03050235;backdrop-filter:none}
+#ivy-panel header{display:flex;align-items:center;padding:15px 14px 15px 10px;border-bottom:1px solid var(--edge);background:linear-gradient(175deg,#ffffff0a,transparent);gap:5px}
+#ivy-face{width:64px;flex:none;filter:drop-shadow(0 0 10px #c3f36b44)}
+#ivy-face canvas{width:100%;display:block}
+#ivy-panel header div:nth-child(2){flex:1}
+#ivy-panel h2{margin:0;font:600 22px/1.2 var(--display);letter-spacing:-.7px}
+#ivy-panel small{font:12px/1.4 var(--body);color:#d1d9cb}
+#ivy-panel header button{display:grid;place-items:center;width:35px;height:35px;color:#eef2e9;border-radius:50%;background:var(--mist);border:1px solid var(--edge);box-shadow:var(--shine)}
+#ivy-panel #ivy-motion{font-size:15px}
+#ivy-panel header button:hover{background:#bcf97520;color:var(--lime)}
+#ivy-feed{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 23px;scrollbar-width:thin;scrollbar-color:#515846 transparent}
+#ivy-feed:focus-visible{outline-offset:-3px}
+#ivy-log{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+#ivy-log p{color:var(--text);font:15px/1.55 var(--body);margin:0;overflow-wrap:anywhere}
+#ivy-log .ivy-visitor{align-self:flex-end;background:linear-gradient(125deg,#e1ffac,var(--lime));box-shadow:inset 0 1px 0 #fff9,0 4px 16px #0002;color:#18210f;padding:10px 15px;border-radius:17px 17px 3px 17px;max-width:90%}
+#ivy-log .ivy-welcome{font:500 32px/1.1 var(--display);letter-spacing:-1px;margin:8px 0 12px}
+#ivy-log .ivy-links,#ivy-options{display:flex;gap:8px;flex-wrap:wrap}
+#ivy-log .ivy-links{margin-top:10px}
+#ivy-log a,#ivy-log button{font-size:14px;color:var(--lime);text-decoration:underline;text-underline-offset:4px;padding:5px 6px 5px 0}
+#ivy-options{margin-top:22px;flex-direction:column;align-items:stretch}
+#ivy-options button{display:flex;justify-content:space-between;align-items:center;padding:11px 15px;color:#f6f9f3;border:1px solid var(--edge);border-radius:15px;text-align:left;font-size:14px;background:var(--mist);box-shadow:var(--shine)}
+#ivy-options button::after{content:'↗';font-size:18px;line-height:1.2;margin-left:6px;color:var(--lime)}
+#ivy-options button:hover{background:#c3f36b17;border-color:#c3f36b99}
+#ivy-form{padding:15px 18px 14px;border-top:1px solid var(--edge);background:#090d082b}
+#ivy-form div{display:flex;align-items:center;padding:6px 7px 6px 15px;background:#06090665;border:1px solid #e4efdb40;border-radius:19px;box-shadow:inset 0 2px 5px #0002}
+#ivy-form div:focus-within{border-color:#c3f36ba1;box-shadow:0 0 0 3px #c3f36b0d}
+#ivy-form input{flex:1;min-width:0;font:16px var(--body);color:var(--text);background:none;border:none;outline:none}
+#ivy-form input::placeholder{color:#c2caba}
+#ivy-form button{display:grid;place-items:center;background:linear-gradient(#dcff9c,var(--lime));color:#14200a;border-radius:14px;width:40px;height:40px;box-shadow:inset 0 1px 0 #fff9,0 0 16px #c3f36b22}
+#ivy-form small{display:block;text-align:center;font-size:11px;margin-top:10px}
+body:has(#ivy-panel[open]){overflow:hidden}
+@media(max-width:520px){
+ #ivy-panel{inset:auto 6px max(6px,env(safe-area-inset-bottom)) auto;width:calc(100vw - 12px);height:min(655px,calc(100dvh - 16px - env(safe-area-inset-bottom)))}
+ #ivy-panel header{padding:10px 8px;gap:3px}
+ #ivy-panel header small{font-size:11px}
+ #ivy-face{width:50px}
+ #ivy-feed{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){#ivy-panel[open]{animation:none}}
+#ivy-log p{white-space:pre-line}
+#ivy-privacy{font-size:12px;color:#d2dbcc;max-height:30dvh;overflow:auto}
+#ivy-privacy summary{cursor:pointer;padding:11px 4px 0}
+#ivy-privacy p{font-size:12px;color:inherit;line-height:1.45;margin:8px 0}
+#ivy-privacy a{color:var(--lime);text-decoration:underline}
+
+#ivy-status::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin:0 7px 2px 1px;box-shadow:0 0 9px #c3f36b88}
+#ivy-privacy summary::marker{color:var(--lime)}
+#ivy-form button:hover{filter:brightness(1.08)}
+@media (prefers-reduced-motion:no-preference){
+ #ivy-panel header button,#ivy-options button,#ivy-form button{transition:background-color .2s,border-color .2s,filter .2s}
+ #ivy-options button::after{transition:transform .2s}
+ #ivy-options button:hover::after{transform:translate(2px,-2px)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #ivy-panel{--glass:#131711}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ #ivy-panel{--glass:#10110f;--edge:#87947a;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+#ivy-panel .ivy-source{display:block;margin:0 0 7px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#c7cfc1}
+#ivy-panel .ivy-source.ivy-ai{color:var(--lime)}
+#ivy-eligibility{margin:14px 0 0;font-size:12px;line-height:1.45;color:#d2dbcc}
+#ivy-local{display:block;font-size:12px;color:var(--lime);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+#ivy-eligibility:not([hidden]) + #ivy-options{margin-top:8px}

@@ -19,7 +19,7 @@ function grad(a,b,r,...colors){let f=g.createRadialGradient(a,b,0,a,b,r);colors.
 function line(a,b,u,v,d,e,w,f){g.beginPath();g.moveTo(a,b);g.quadraticCurveTo(u,v,d,e);g.lineWidth=w;g.strokeStyle=f;g.lineCap='round';g.stroke()}
 let state=[0,0,0,0,0,0]
 function draw(){
-let age=t,m=[1,2,3,2,1,4,5][Math.floor(age/4)%7]
+let age=t,m=Number(c.dataset.mood)||[1,2,3,2,1,4,5][Math.floor(age/4)%7]
 state=state.map((v,i)=>v+((m===i?1:0)-v)*(paused?1:.14))
 let [,happy,listen,think,wow,sleep]=state
 x+=((t-seen<2?X:.32*sin(t*1.4))-x)*.085;y+=((t-seen<2?Y:.2*cos(t*1.7))-y)*.085
@@ -67,10 +67,13 @@ function frame(now){
 }
 function update(){
  cancelAnimationFrame(frameId)
- button.setAttribute('aria-label',paused?'Play Ivy’s animation':'Pause Ivy’s animation')
+ const toggle=document.querySelector('#ivy-motion')
+ toggle.title=paused?'Play animation':'Pause animation'
+ toggle.setAttribute('aria-label',toggle.title)
+ toggle.textContent=paused?'▷':'Ⅱ'
  if(!paused && !document.hidden) frameId=requestAnimationFrame(frame)
 }
-button.onclick=()=>{paused=!paused;update()}
+document.querySelector("#ivy-motion").onclick=()=>{paused=!paused;update()}
 reduced.addEventListener('change',()=>{paused=reduced.matches;update()})
 document.addEventListener('visibilitychange',update)
 draw()
