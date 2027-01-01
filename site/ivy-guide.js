@@ -23,7 +23,7 @@ const IvyGuide = (() => {
     fit: ["For an applied AI or data role, I’d look at his PyTorch research and the Dubs pipeline. They show how he evaluates models and handles uncertain data. I can’t confirm his availability or eligibility for a particular role.", ["research","dubs","resume"], ["How do I contact him?"]],
     certificates: ["His portfolio lists courses in engineering, AI and product development. You can filter the list and check the individual credentials there.", ["certificates"]],
     resume: ["You can request Iviwe’s résumé through his portfolio. The form prepares an email for you to review and send.", ["resume"]],
-    meeting: ["I can help you ask Iviwe for a conversation. Open the draft and add a purpose, duration, preferred times and time zone. You’ll need to send it yourself. No time has been reserved.", ["meeting","contact"]],
+    meeting: ["Choose a time and tell Iviwe what you’d like to discuss. You can review your request before sending it here. No time has been reserved.", ["meeting","contact"]],
     contact: ["You can email Iviwe at booiiviwe4394@gmail.com or find his social links in the contact section.", ["contact"]],
     hello: ["Hi! I’m Ivy, Iviwe’s portfolio guide. I can help you explore his work, find his experience or get in touch.", ["about"], ["Show me his projects","How can I reach him?"]],
     private: ["I only use public portfolio information. I can’t access private records, internal projects, accounts or calendars.", ["contact"]],

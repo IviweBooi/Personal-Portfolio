@@ -81,13 +81,36 @@
     <button type="submit" aria-label="Send question"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></div>
     <details id="ivy-privacy">
       <summary>Privacy</summary>
-      <p>Reset clears chat from this tab. Contact and meeting requests stay local. Email drafts open in your own app.</p>
+      <p>Reset clears chat from this tab. Meeting details go to Netlify and Iviwe by email only when you send the form. Gemini never receives form entries.</p>
       <p id="ivy-notice">Gemini receives screened questions, up to three recent exchanges and public portfolio facts. Filtering can miss sensitive details. Google may review and retain inputs and replies even after reset. AI can make mistakes. Check the linked sources. Our server uses a daily IP hash to limit usage. The next active day replaces the counters. <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Google’s terms</a></p>
     </details>
+  </form>
+  <form id="ivy-meeting" name="ivy-meeting" method="post" action="/" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <h3 tabindex="-1">Request a meeting</h3>
+    <input name="bot-field" hidden tabindex="-1" autocomplete="off">
+    <input name="time-zone" type="hidden">
+    <input name="south-africa" type="hidden">
+    <input name="utc" type="hidden">
+    <div id="ivy-fields">
+      <label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Reply email<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+      <label>What would you like to discuss?<input name="topic" placeholder="Project, interview, collaboration…" maxlength="200" required></label>
+      <label>Preferred time · <span id="ivy-zone"></span><input name="preferred" type="datetime-local" required></label>
+      <label>Duration<select name="duration"><option>15 minutes</option><option selected>30 minutes</option><option>45 minutes</option><option>60 minutes</option></select></label>
+    </div>
+    <p id="ivy-summary" hidden></p>
+    <p id="ivy-disclosure">Sending stores your details with Netlify and emails Iviwe for follow-up. Your time is subject to confirmation.</p>
+    <p id="ivy-result" role="status"></p>
+    <div class="ivy-controls">
+      <button type="button" id="ivy-back">Cancel</button>
+      <button type="submit" id="ivy-review">Review request</button>
+      <button type="button" id="ivy-send" hidden>Send request</button>
+    </div>
   </form>
 </dialog>
 <script src="ivy.js"></script>
 <script src="ivy-guide.js"></script>
 <script src="ivy-privacy.js"></script>
+<script src="ivy-meeting.js"></script>
 <script src="ivy-chat.js"></script>
 </body></html>

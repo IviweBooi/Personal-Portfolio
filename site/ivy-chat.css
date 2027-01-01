@@ -80,3 +80,19 @@ body:has(#ivy-panel[open]){overflow:hidden}
 #ivy-eligibility{margin:14px 0 0;font-size:12px;line-height:1.45;color:#d2dbcc}
 #ivy-local{display:block;font-size:12px;color:var(--lime);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 #ivy-eligibility:not([hidden]) + #ivy-options{margin-top:8px}
+
+#ivy-meeting{overflow:auto;overscroll-behavior:contain;flex:1;padding:18px 22px;color-scheme:dark;scrollbar-width:thin}
+#ivy-meeting h3{font:600 23px/1.2 var(--display);letter-spacing:-.6px;margin:0 0 14px;outline:none}
+#ivy-meeting label,#ivy-disclosure{display:block;color:#d9e1d2;font-size:13px;margin:0 0 10px}
+#ivy-meeting input:not([hidden]):not([type=hidden]),#ivy-meeting select{
+ display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:3px;padding:8px 10px;border:1px solid #e4efdb40;border-radius:12px;
+ background:#10150ede;color:var(--text);font:16px/1.25 var(--body);height:39px
+}
+#ivy-meeting :is(input,select):focus{outline:1px solid var(--lime)}
+#ivy-summary{padding:15px;white-space:pre-line;overflow-wrap:anywhere;background:var(--mist);border:1px solid var(--edge);border-radius:16px}
+#ivy-result{color:var(--lime);overflow-wrap:anywhere}
+#ivy-result:empty{margin:0}
+.ivy-controls{display:flex;gap:8px;margin-top:14px}
+.ivy-controls button{border:1px solid var(--edge);border-radius:14px;padding:11px 14px;background:var(--lime);color:#14200a;font-weight:600;flex:1}
+#ivy-back{background:var(--mist);color:var(--text);flex:none}
+.ivy-controls button:disabled{opacity:.6;cursor:default}
