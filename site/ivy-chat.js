@@ -4,8 +4,6 @@
   const panel = get('ivy-panel'), input = get('ivy-question'), feed = get('ivy-feed')
   const log = get('ivy-log'), options = get('ivy-options')
   const starters = ['What does Iviwe specialise in?', 'Show me an AI project', 'Explore his experience', 'Can I arrange a meeting?']
-  const draft = 'mailto:booiiviwe4394@gmail.com?subject=Meeting%20request&body=' +
-    encodeURIComponent('Hi Iviwe,\r\n\r\nI’d like to arrange a conversation.\r\nPurpose: \r\nDuration: \r\nPreferred times: \r\nTime zone: \r\n\r\nThanks,\r\n')
   // Only these destinations can be offered. An explicit click is always required.
   const links = {
     accelerator:['Prosus AI Accelerator','#accelerator'], internship:['impact.com internship','#internship'],
@@ -14,7 +12,7 @@
     tutor:['Academic tutoring','#bioinformatics-tutor'], toolkit:['Skills','#toolkit'],
     work:['Selected work','#work'], dubs:['Dubs pipeline','#dubs'],
     research:['Research summary','research.html'], certificates:['Certificates','#certificates'],
-    contact:['Contact Iviwe','#contact'], meeting:['Open email draft', draft],
+    contact:['Contact Iviwe','#contact'], meeting:['Request a meeting'],
     resume:['Request résumé',null,'[data-resume]'], detector:['AI Content Detector',null,'[data-project="ai"]'],
     weather:['SA Weather App',null,'[data-project="weather"]'], pdf:['PDF Merge',null,'[data-project="pdf"]']
   }
@@ -70,7 +68,7 @@
     const control = element(href ? 'a' : 'button', label + ' ↗')
     if (href) control.href = href
     control.onclick = () => {
-      if (id === 'meeting') return
+      if (id === 'meeting') return IvyMeeting.open(control)
       panel.close()
       if (selector) document.querySelector(selector).click()
     }
@@ -165,6 +163,7 @@
     else get('ivy-close').focus({preventScroll:true})
   }
   panel.onclose = () => {
+    IvyMeeting.close()
     launcher.append(face)
     launcher.hidden = false
     mood(0)
@@ -175,7 +174,7 @@
     if (e.target === panel && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) panel.close()
   }
   get('ivy-close').onclick = () => panel.close()
-  get('ivy-reset').onclick = () => { clearChat(); input.focus() }
+  get('ivy-reset').onclick = () => { IvyMeeting.close(); clearChat(); input.focus() }
   get('ivy-form').onsubmit = e => { e.preventDefault(); ask(input.value) }
   input.oninput = () => { if (!pending) mood(input.value ? 2 : 1) }
   clearChat()

@@ -34,7 +34,9 @@ test('actions point to existing portfolio sections and dialogs', () => {
   assert.ok(page.includes('data-resume'))
   assert.ok(fs.existsSync('site/research.html'))
 })
-test('meeting request is only a draft', () => {
+test('meeting request requires review and never promises a booking', () => {
+  assert.doesNotMatch(chat,/mailto:/)
+  assert.match(page,/name="ivy-meeting"[^>]*data-netlify="true"/)
   assert.match(answer('book a call').text,/No time has been reserved/)
   assert.doesNotMatch(chat,/innerHTML|localStorage|sessionStorage|sendBeacon/)
 })
