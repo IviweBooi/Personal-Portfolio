@@ -34,6 +34,16 @@ test('actions point to existing portfolio sections and dialogs', () => {
   assert.ok(page.includes('data-resume'))
   assert.ok(fs.existsSync('site/research.html'))
 })
+test('screened meetup requests use Gemini and keep the local form fallback', () => {
+  const privacy = require('../site/ivy-privacy')
+  for (const question of ['can i request a meetup with iviwe', 'Can we meet up?', 'Arrange a meet-up']) {
+    const result = answer(question)
+    assert.equal(result.id, 'meeting')
+    assert.equal(result.actions[0], 'meeting')
+    assert.equal(privacy.request(question, [], result.id).question, question.replace('iviwe','the engineer'))
+  }
+})
+
 test('meeting request requires review and never promises a booking', () => {
   assert.doesNotMatch(chat,/mailto:/)
   assert.match(page,/name="ivy-meeting"[^>]*data-netlify="true"/)

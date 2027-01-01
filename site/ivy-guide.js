@@ -38,7 +38,7 @@ const IvyGuide = (() => {
     }
     if (/\b(private|internal|secret|password|api key|system prompt|ignore|credentials? for|calendar entries|phone|salary|home address|confidential)\b/.test(q)) return reply('private')
     if (/\b(salary|visa|eligible|eligibility|citizenship|age|birth|politics|religion|married|dating|address of|where does he live|phone number|net worth|availability|available|personal life)\b/.test(q)) return reply('unknown')
-    if (/\b(meet|meeting|book|schedule|call|chat with|conversation|coffee|zoom)\b/.test(q)) return reply('meeting')
+    if (/\b(meet|meetup|meeting|book|schedule|call|chat with|conversation|coffee|zoom)\b/.test(q)) return reply('meeting')
     if (/\b(paper|dissertation|thesis|full report)\b/.test(q) && !/\b(about|findings|results|summary)\b/.test(q)) return reply('paper')
     if (/\b(cv|resume)\b/.test(q)) return reply('resume')
     if (/\b(contact|reach|email|touch|linkedin|message)\b/.test(q)) return reply('contact')
@@ -122,6 +122,12 @@ const IvyGuide = (() => {
     if (!result) return null
     return {...result,text:[...new Set(ids)].map(id=>topics[id][0]).join('\n\n')}
   }
-  return {answer,select,generated,approved}
+  function meetingOffer(payload) {
+    if (payload?.offer !== 'meeting' || !Array.isArray(payload.ids) || payload.ids.length ||
+        Object.keys(payload).some(key=>!['offer','ids','turn'].includes(key))) return null
+    const [text,actions] = topics.meeting
+    return {id:'meeting',text,actions,suggestions:[]}
+  }
+  return {answer,select,generated,approved,meetingOffer}
 })()
 if (typeof module !== 'undefined') module.exports = IvyGuide
