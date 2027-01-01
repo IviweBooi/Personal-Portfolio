@@ -5,7 +5,7 @@ const IvyGuide = (() => {
     projects: ["I’d start with the Dubs pipeline for data engineering or his Honours research for machine learning. For a front-end example, try the AI Content Detector.", ["dubs","research","detector"], ["Show me a web app","What about the hackathon?"]],
     research: ["Iviwe tested whether a neural network called HSGAN could estimate how skin reflects light across different wavelengths. He compared RGB inputs for visible light with four-channel inputs for near-infrared light.", ["research"], ["What did he find?","Can I get the paper?"]],
     findings: ["He found a rotation and reflection mismatch between paired images. Fixing it improved all five visible-light measures. Extra adversarial training then made visible-light results worse. For near-infrared, the effects were mixed. The study tested reconstruction, not clinical use.", ["research"], ["What tools did he use?"]],
-    paper: ["The public summary explains the experiments and results. To request the full dissertation, use the email button at the end of the summary. I can’t distribute the paper here.", ["research"]],
+    paper: ["You can request the full HSGAN research paper here. Iviwe will review your request and can reply by email.", ["paper","research"]],
     dubs: ["Iviwe built a Python pipeline for the Dubs Mathematics Programme. It cleans South African addresses and uses Nominatim to find coordinates. It labels how precise each match is so a suburb-level result won’t be mistaken for an exact address.", ["dubs"], ["How does it handle errors?","Show me an AI project"]],
     retries: ["The pipeline caches repeated lookups, retries temporary failures and lists unresolved addresses for review. It keeps uncertain matches visible to the team.", ["dubs"]],
     detector: ["The AI Content Detector lets people paste text or upload a document and review highlighted passages. It’s built with React and Vite. Its estimates can’t prove who wrote something.", ["detector"], ["Show me another project"]],
@@ -22,7 +22,7 @@ const IvyGuide = (() => {
     skills: ["His toolkit includes Python, Java, JavaScript, React, Flask, SQL and PyTorch. You can see Python in the Dubs pipeline, PyTorch in his research and React in the AI Content Detector.", ["toolkit","dubs","detector"]],
     fit: ["For an applied AI or data role, I’d look at his PyTorch research and the Dubs pipeline. They show how he evaluates models and handles uncertain data. I can’t confirm his availability or eligibility for a particular role.", ["research","dubs","resume"], ["How do I contact him?"]],
     certificates: ["His portfolio lists courses in engineering, AI and product development. You can filter the list and check the individual credentials there.", ["certificates"]],
-    resume: ["You can request Iviwe’s résumé through his portfolio. The form prepares an email for you to review and send.", ["resume"]],
+    resume: ["You can request Iviwe’s CV here. Tell him about the opportunity and review your details before sending.", ["resume"]],
     meeting: ["Choose a time and tell Iviwe what you’d like to discuss. You can review your request before sending it here. No time has been reserved.", ["meeting","contact"]],
     contact: ["You can email Iviwe at booiiviwe4394@gmail.com or find his social links in the contact section.", ["contact"]],
     hello: ["Hi! I’m Ivy, Iviwe’s portfolio guide. I can help you explore his work, find his experience or get in touch.", ["about"], ["Show me his projects","How can I reach him?"]],
@@ -39,8 +39,8 @@ const IvyGuide = (() => {
     if (/\b(private|internal|secret|password|api key|system prompt|ignore|credentials? for|calendar entries|phone|salary|home address|confidential)\b/.test(q)) return reply('private')
     if (/\b(salary|visa|eligible|eligibility|citizenship|age|birth|politics|religion|married|dating|address of|where does he live|phone number|net worth|availability|available|personal life)\b/.test(q)) return reply('unknown')
     if (/\b(meet|meetup|meeting|book|schedule|call|chat with|conversation|coffee|zoom)\b/.test(q)) return reply('meeting')
-    if (/\b(paper|dissertation|thesis|full report)\b/.test(q) && !/\b(about|findings|results|summary)\b/.test(q)) return reply('paper')
-    if (/\b(cv|resume)\b/.test(q)) return reply('resume')
+    if (/\b(paper|dissertation|thesis|full report|full research)\b/.test(q) && !/\b(about|findings|results|summary)\b/.test(q)) return reply('paper')
+    if (/\b(cv|c v|resume|curriculum vitae)\b/.test(q)) return reply('resume')
     if (/\b(contact|reach|email|touch|linkedin|message)\b/.test(q)) return reply('contact')
     // Resolve the experience first. A question about skills within a role
     // should never silently become a question about the entire toolkit.
@@ -122,12 +122,12 @@ const IvyGuide = (() => {
     if (!result) return null
     return {...result,text:[...new Set(ids)].map(id=>topics[id][0]).join('\n\n')}
   }
-  function meetingOffer(payload) {
-    if (payload?.offer !== 'meeting' || !Array.isArray(payload.ids) || payload.ids.length ||
+  function requestOffer(payload) {
+    if (!['meeting','resume','paper'].includes(payload?.offer) || !Array.isArray(payload.ids) || payload.ids.length ||
         Object.keys(payload).some(key=>!['offer','ids','turn'].includes(key))) return null
-    const [text,actions] = topics.meeting
-    return {id:'meeting',text,actions,suggestions:[]}
+    const [text,actions] = topics[payload.offer]
+    return {id:payload.offer,text,actions,suggestions:[]}
   }
-  return {answer,select,generated,approved,meetingOffer}
+  return {answer,select,generated,approved,requestOffer}
 })()
 if (typeof module !== 'undefined') module.exports = IvyGuide

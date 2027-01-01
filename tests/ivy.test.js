@@ -71,3 +71,15 @@ test('follow-ups keep experience context, but explicit topic changes take priori
   assert.equal(unsupported.localOnly,true)
   assert.match(unsupported.text,/doesn’t confirm/)
 })
+
+test('document buttons and the research page lead to reviewed requests',()=>{
+  assert.equal(answer('Please send me a copy of his CV').actions[0],'resume')
+  assert.equal(answer('Could I get the full paper?').actions[0],'paper')
+  assert.equal(answer('Summarize his research findings').id,'findings')
+  const research=fs.readFileSync('site/research.html','utf8')
+  assert.match(research,/href="\/#request-paper"/)
+  assert.doesNotMatch(research,/mailto:/)
+  for(const route of ['cv','paper','meeting']){
+    assert.ok(page.includes('name="ivy-'+route+'" method="post" data-netlify="true" netlify-honeypot="bot-field"'))
+  }
+})

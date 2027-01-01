@@ -13,7 +13,7 @@
     work:['Selected work','#work'], dubs:['Dubs pipeline','#dubs'],
     research:['Research summary','research.html'], certificates:['Certificates','#certificates'],
     contact:['Contact Iviwe','#contact'], meeting:['Request a meeting'],
-    resume:['Request résumé',null,'[data-resume]'], detector:['AI Content Detector',null,'[data-project="ai"]'],
+    resume:['Request CV'], paper:['Request full paper'], detector:['AI Content Detector',null,'[data-project="ai"]'],
     weather:['SA Weather App',null,'[data-project="weather"]'], pdf:['PDF Merge',null,'[data-project="pdf"]']
   }
   const status=get('ivy-status'), notice=get('ivy-eligibility')
@@ -68,7 +68,7 @@
     const control = element(href ? 'a' : 'button', label + ' ↗')
     if (href) control.href = href
     control.onclick = () => {
-      if (id === 'meeting') return IvyMeeting.open(control)
+      if (['meeting','resume','paper'].includes(id)) return IvyRequest.open(control,id)
       panel.close()
       if (selector) document.querySelector(selector).click()
     }
@@ -110,7 +110,7 @@
         const payload=await res.json()
         const answer=IvyGuide.generated(payload,result)
         if(pending!==request) return
-        const offer=IvyGuide.meetingOffer(payload)
+        const offer=IvyGuide.requestOffer(payload)
         const verified=offer || answer || IvyGuide.approved(payload.ids)
         const generated=answer && payload.generated===true
         if(verified) {
@@ -164,7 +164,7 @@
     else get('ivy-close').focus({preventScroll:true})
   }
   panel.onclose = () => {
-    IvyMeeting.close()
+    IvyRequest.close()
     launcher.append(face)
     launcher.hidden = false
     mood(0)
@@ -175,9 +175,17 @@
     if (e.target === panel && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) panel.close()
   }
   get('ivy-close').onclick = () => panel.close()
-  get('ivy-reset').onclick = () => { IvyMeeting.close(); clearChat(); input.focus() }
+  get('ivy-reset').onclick = () => { IvyRequest.close(); clearChat(); input.focus() }
   get('ivy-form').onsubmit = e => { e.preventDefault(); ask(input.value) }
   input.oninput = () => { if (!pending) mood(input.value ? 2 : 1) }
   clearChat()
   mood(0)
+  function showRequest(kind) {
+    launcher.click()
+    IvyRequest.open(input,kind)
+  }
+  for (const button of document.querySelectorAll('[data-resume]')) {
+    button.onclick = () => showRequest('resume')
+  }
+  if (location.hash === '#request-paper') showRequest('paper')
 })()

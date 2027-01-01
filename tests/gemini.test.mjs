@@ -258,12 +258,12 @@ test('Gemini can suggest the fixed meeting form from signed context, without sen
   assert.equal(seen.history[0].answer,first.text)
   assert.equal(seen.question,question)
   assert.deepEqual(Object.keys(payload).sort(),['ids','offer','turn'])
-  const result=guide.meetingOffer(payload)
+  const result=guide.requestOffer(payload)
   assert.deepEqual([...result.actions],['meeting','contact'])
   assert.match(result.text,/review your request/)
-  assert.equal(guide.meetingOffer({...payload,actions:['send']}),null)
-  assert.equal(guide.meetingOffer({...payload,text:'Booked'}),null)
-  assert.equal(guide.meetingOffer({...payload,ids:['dubs']}),null)
+  assert.equal(guide.requestOffer({...payload,actions:['send']}),null)
+  assert.equal(guide.requestOffer({...payload,text:'Booked'}),null)
+  assert.equal(guide.requestOffer({...payload,ids:['dubs']}),null)
   assert.equal((await fixture().run({...body,history:[payload.turn]})).status,200)
   assert.equal((await fixture().run({...body,history:[{...payload.turn,answer:'Booked'}]})).status,400)
   assert.equal((await run()).status,429)
@@ -281,4 +281,21 @@ test('reject mixed, invented and actionable meeting outputs and protect visitor 
     assert.equal((await fixture().run({...body,question})).status,400)
   }
   assert.equal((await fixture().run({...body,offer:'meeting'})).status,400)
+})
+
+test('document offers are fixed suggestions with no access to document contents or delivery',async()=>{
+  const guide=runInNewContext(readFileSync('site/ivy-guide.js','utf8')+';IvyGuide',{IvyPrivacy:privacy})
+  for(const [question,id,offer] of [['Could I get his résumé?','offer_cv','resume'],['Can I request the research paper?','offer_paper','paper']]){
+    const {run,opts}=fixture()
+    opts.generate=async()=>[{id,text:''}]
+    const input=privacy.request(question,[],guide.answer(question).id)
+    const payload=await (await run(input)).json()
+    assert.equal(payload.offer,offer)
+    assert.equal(guide.requestOffer(payload).actions[0],offer)
+    assert.equal(guide.requestOffer({...payload,offer:'send'}),null)
+    assert.equal(guide.requestOffer({...payload,url:'https://example.com'}),null)
+    assert.equal(guide.select([offer],{}),null)
+  }
+  assert.equal(privacy.request('My CV is attached',[],'resume'),null)
+  assert.equal(privacy.request('Please send me a CV at test@example.com',[],'resume'),null)
 })
