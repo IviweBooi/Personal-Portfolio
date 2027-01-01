@@ -14,6 +14,10 @@ const IvyGuide = (() => {
     hack: ["ChillBuddy is an AI companion prototype from the 2025 South African Intervarsity Hackathon. The team explored mood tracking and supportive conversations using Flask and Hugging Face.", ["work"]],
     education: ["Iviwe studied Computer Science and Genetics at UCT from 2022 to 2025. He completed Bioinformatics Honours with First Class results in 2026. His portfolio lists conferral as expected in 2027.", ["experience","research"], ["What did he find?","Did he tutor students?"]],
     tutor: ["Iviwe tutored third-year bioinformatics students at the University of Cape Town from April 2025 to May 2026. He also volunteers with IkamvaYouth, supporting learners in small groups.", ["tutor"]],
+    accelerator: ["Iviwe represented Takealot at the Prosus AI Accelerator in Amsterdam in September 2026. He spent a month learning with teams across Prosus and attending THNK School of Leadership workshops.", ["accelerator"], ["What skills did he gain there?","What did he learn at impact.com?"]],
+    acceleratorSkills: ["At the Prosus AI Accelerator, Iviwe practised framing problems. The THNK leadership workshops helped him question assumptions, understand who he was building for and decide which problems were worth solving.", ["accelerator","about"], ["Where and when was the programme?","What did he learn at impact.com?"]],
+    internship: ["During his software engineering internship at impact.com, Iviwe practised writing clean code, reviewing code and unit testing. He also took part in agile ceremonies and learned how engineers collaborate on a team.", ["internship"], ["What did he learn at the AI Accelerator?"]],
+    graduate: ["Iviwe joined Takealot Group in June 2026 as a Software Engineer AI Graduate. He’s developing his software engineering and applied AI skills in the AI Academy Graduate Programme. His portfolio keeps the details of internal work private.", ["graduate"], ["What did he learn at the Prosus AI Accelerator?"]],
     experience: ["Iviwe joined Takealot Group as a Software Engineer AI Graduate in June 2026. He attended the Prosus AI Accelerator in Amsterdam that September and previously interned at impact.com. He also volunteers as a junior software engineer at Dubs.", ["experience"], ["What did he build at Dubs?","Tell me about his tutoring"]],
     skills: ["His toolkit includes Python, Java, JavaScript, React, Flask, SQL and PyTorch. You can see Python in the Dubs pipeline, PyTorch in his research and React in the AI Content Detector.", ["toolkit","dubs","detector"]],
     fit: ["For an applied AI or data role, I’d look at his PyTorch research and the Dubs pipeline. They show how he evaluates models and handles uncertain data. I can’t confirm his availability or eligibility for a particular role.", ["research","dubs","resume"], ["How do I contact him?"]],
@@ -38,6 +42,30 @@ const IvyGuide = (() => {
     if (/\b(paper|dissertation|thesis|full report)\b/.test(q) && !/\b(about|findings|results|summary)\b/.test(q)) return reply('paper')
     if (/\b(cv|resume)\b/.test(q)) return reply('resume')
     if (/\b(contact|reach|email|touch|linkedin|message)\b/.test(q)) return reply('contact')
+    // Resolve the experience first. A question about skills within a role
+    // should never silently become a question about the entire toolkit.
+    const accelerator = /\b(prosus|accelerators?|acelerator|amsterdam|thnk)\b/.test(q)
+    const internship = /\b(impact com|internship|intern)\b/.test(q)
+    const graduate = /\b(takealot|ai academy|graduate programme)\b/.test(q)
+    const learning = /\b(skills?|learn\w*|takeaways?|gain\w*|lessons?|assumptions?|leadership|workshops?|take away|took away|benefit\w*)\b/.test(q)
+    const followUp = /\b(there|that programme|that program|that role|that experience|from it|during it|that internship)\b/.test(q) ||
+      /^(tell me more|more|what did (he|iviwe) (learn|gain)|where and when was the programme|what skills did he gain)$/.test(q)
+    const scoped = accelerator ? 'accelerator' : internship ? 'internship' : graduate ? 'graduate' :
+      followUp && !/\b(dubs|research|honours|uct|project|tutor|university)\b/.test(q) ?
+        ({accelerator:'accelerator',acceleratorSkills:'accelerator',internship:'internship',graduate:'graduate'})[previous] : null
+    if (['accelerator','internship','graduate'].includes(scoped)) {
+      const role = reply(scoped)
+      if (/\b(tools?|stack|certificat\w*|languages?|frameworks?|python|react|java|technologies|pytorch|models?|technical skills?|coding skills?)\b/.test(q)) {
+        const place = {accelerator:'the Prosus AI Accelerator',internship:'the impact.com internship',graduate:'the Takealot graduate role'}[scoped]
+        return { ...role, localOnly:true, text:'Iviwe’s portfolio doesn’t confirm that detail for '+place+'. '+(scoped==='accelerator'?reply('acceleratorSkills'):role).text }
+      }
+      if (scoped==='accelerator' && (learning || /^(tell me more|more)$/.test(q))) return reply('acceleratorSkills')
+      if (/\b(when|where|how long|date|duration|month|year)\b/.test(q)) {
+        const timing = {accelerator:'The Prosus AI Accelerator took place in Amsterdam for one month in September 2026.',internship:'Iviwe interned at impact.com from January to February 2026.',graduate:'Iviwe joined Takealot Group in June 2026.'}
+        return {...role,localOnly:true,text:timing[scoped]}
+      }
+      return role
+    }
     if (/\b(hire|hiring|recruiting|fit|candidate|available|availability|job)\b/.test(q)) return reply('fit')
     if (/\b(tutor|tutored|tutoring|teach|teaching|ikamva|ikamvayouth)\b/.test(q)) return reply('tutor')
     if (/\b(findings|results|alignment|find|conclusions)\b/.test(q) && (/research|hsgan|study|did he find|did iviwe find/.test(q) || ['research','education','paper'].includes(previous))) return reply('findings')
@@ -56,7 +84,7 @@ const IvyGuide = (() => {
     if (/\b(hackathon|chillbuddy)\b/.test(q)) return reply('hack')
     if (/\b(research|hsgan|hyper skin|hyperspectral|near infrared|paper|dissertation|thesis)\b/.test(q)) return reply('research')
     if (/\b(study|studied|degree|education|uct|university|honours|honors|bioinformatics)\b/.test(q)) return reply('education')
-    if (/\b(takealot|prosus|impact com|internship|employers|experience|career|worked|working|work history|where does he work)\b/.test(q)) return reply('experience')
+    if (/\b(employers|experience|career|worked|working|work history|where does he work)\b/.test(q)) return reply('experience')
     if (/\b(certificates|certifications|courses)\b/.test(q)) return reply('certificates')
     if (/\b(tech|tools|stack|built with|technologies|used|how did he build)\b/.test(q)) {
       if (['research','findings','paper'].includes(previous)) return {...reply('research'), text:'He used Python and PyTorch to run HSGAN experiments on the iLifu high-performance computing infrastructure.'}
@@ -74,7 +102,7 @@ const IvyGuide = (() => {
   }
   function select(ids, fallback) {
     if (!Array.isArray(ids) || !ids.length || ids.length>2 ||
-        !ids.every(id=>IvyTopics.allowed.includes(id) && Object.hasOwn(topics,id))) return null
+        !ids.every(id=>IvyPrivacy.allowed.includes(id) && Object.hasOwn(topics,id))) return null
     const chosen=[...new Set(ids)]
     if (chosen.length===1 && chosen[0]===fallback.id) return fallback
     return {
@@ -89,6 +117,11 @@ const IvyGuide = (() => {
     const result=select(payload.ids,fallback)
     return result ? {...result, text:payload.text} : null
   }
-  return {answer,select,generated}
+  function approved(ids) {
+    const result=select(ids,{})
+    if (!result) return null
+    return {...result,text:[...new Set(ids)].map(id=>topics[id][0]).join('\n\n')}
+  }
+  return {answer,select,generated,approved}
 })()
 if (typeof module !== 'undefined') module.exports = IvyGuide

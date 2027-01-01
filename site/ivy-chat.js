@@ -8,6 +8,8 @@
     encodeURIComponent('Hi Iviwe,\r\n\r\nI’d like to arrange a conversation.\r\nPurpose: \r\nDuration: \r\nPreferred times: \r\nTime zone: \r\n\r\nThanks,\r\n')
   // Only these destinations can be offered. An explicit click is always required.
   const links = {
+    accelerator:['Prosus AI Accelerator','#accelerator'], internship:['impact.com internship','#internship'],
+    graduate:['Takealot graduate role','#graduate'],
     about:['About Iviwe','#about'], experience:['Experience','#experience'],
     tutor:['Academic tutoring','#bioinformatics-tutor'], toolkit:['Skills','#toolkit'],
     work:['Selected work','#work'], dubs:['Dubs pipeline','#dubs'],
@@ -21,16 +23,17 @@
   const hosted=location.origin==='https://iviwebooi.co.za'
   get('ivy-notice').hidden=!(preview || hosted)
   let previous, pending, cooldown=0
-  // Preview eligibility is confirmed at startup. The hosted notice precedes both
-  // question entry points, with a local-only path that never calls the API.
+  const history=[]
+  // Show the same disclosure before the first online question on either origin.
   let localOnly=!(hosted || preview)
   function resetMode(){
-    notice.hidden=!hosted || localOnly
+    notice.hidden=localOnly
     status.textContent=localOnly?'Local portfolio guide':'AI portfolio guide'
     get('ivy-privacy').open=false
   }
   get('ivy-local').onclick=()=>{
     localOnly=true
+    history.length=0
     resetMode()
     input.focus()
   }
@@ -51,6 +54,7 @@
   }
   function clearChat() {
     pending?.abort()
+    history.length=0
     resetMode()
     pending = previous = undefined
     input.value = ''
@@ -85,10 +89,12 @@
     mood(3)
     feed.scrollTop = feed.scrollHeight
     get('ivy-privacy').open=false
+    while(history.length && history[0].time < Date.now()-1800000) history.shift()
     const request = new AbortController()
     pending=request
-    const intent = !localOnly && IvyTopics.extract(question,result.id,previous)
+    const intent = !localOnly && IvyPrivacy.request(question,history,result.id)
     if(intent) notice.hidden=true
+    if(!intent && !localOnly && !notice.hidden) feed.scrollTop=0
     if (intent && Date.now()>=cooldown) {
       status.textContent='Gemini is writing…'
       const timer=setTimeout(()=>request.abort(),8500)
@@ -99,14 +105,26 @@
           redirect:'error',referrerPolicy:'origin'
         })
         if(!res.ok) {
+          if(pending!==request) return
           if(res.status===429) {cooldown=Date.now()+60000;source='Local guide · AI limit reached'}
           throw Error('Unavailable')
         }
         const payload=await res.json()
-        const generated=IvyGuide.generated(payload,result)
+        const answer=IvyGuide.generated(payload,result)
         if(pending!==request) return
-        if(generated) {result=generated;source='Written by Gemini'}
-        else source='Local guide · Verified copy'
+        const verified=answer || IvyGuide.approved(payload.ids)
+        const generated=answer && payload.generated===true
+        if(verified) {
+          result=verified
+          source=generated?'Written by Gemini':'Portfolio source'
+          if(payload.turn) {
+            history.push(payload.turn)
+            if(history.length>3) history.shift()
+          }
+        } else {
+          result=IvyGuide.answer('')
+          source='Local guide · No portfolio evidence'
+        }
         status.textContent=generated?'Gemini AI · Portfolio guide':'Local portfolio guide'
       } catch {
         if(pending!==request) return
@@ -119,6 +137,7 @@
       await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300))
     }
     if(pending!==request) return
+    if(source.startsWith('Local guide') && result.id!=='hello') history.length=0
     {
       pending = undefined
       previous = result.id
