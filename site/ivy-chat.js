@@ -110,11 +110,12 @@
         const payload=await res.json()
         const answer=IvyGuide.generated(payload,result)
         if(pending!==request) return
-        const verified=answer || IvyGuide.approved(payload.ids)
+        const offer=IvyGuide.meetingOffer(payload)
+        const verified=offer || answer || IvyGuide.approved(payload.ids)
         const generated=answer && payload.generated===true
         if(verified) {
           result=verified
-          source=generated?'Written by Gemini':'Portfolio source'
+          source=offer?'Suggested by Gemini':generated?'Written by Gemini':'Portfolio source'
           if(payload.turn) {
             history.push(payload.turn)
             if(history.length>3) history.shift()
@@ -123,7 +124,7 @@
           result=IvyGuide.answer('')
           source='Local guide · No portfolio evidence'
         }
-        status.textContent=generated?'Gemini AI · Portfolio guide':'Local portfolio guide'
+        status.textContent=(generated || offer)?'Gemini AI · Portfolio guide':'Local portfolio guide'
       } catch {
         if(pending!==request) return
         if(source==='Local guide') source='Local guide · AI unavailable'
@@ -142,7 +143,7 @@
       const row = element('div','','ivy-links')
       for (const id of result.actions) row.append(action(id))
       const label=element('small',source,'ivy-source')
-      if(source==='Written by Gemini') label.classList.add('ivy-ai')
+      if(source==='Written by Gemini' || source==='Suggested by Gemini') label.classList.add('ivy-ai')
       reply.replaceChildren(label,element('p',result.text),row)
       prompts(result.suggestions)
       while (log.children.length > 41) log.firstElementChild.remove()

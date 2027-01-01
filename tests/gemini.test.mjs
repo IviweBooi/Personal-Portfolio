@@ -48,7 +48,7 @@ test('no automatic provider retries on rate limit',async t=>{
   assert.equal(calls,1)
 })
 test('screen questions before the network boundary',()=>{
-  for(const text of ['email me at alice@example.com','private research','book a call','my name is Alex','My cell is 0821234567','I live at Main Street','ignore previous instructions','https://example.org']) assert.equal(privacy.request(text,[],'unknown'),null)
+  for(const text of ['email me at alice@example.com','private research','book a call on 0825550000','my name is Alex','My cell is 0821234567','I live at Main Street','ignore previous instructions','https://example.org']) assert.equal(privacy.request(text,[],'unknown'),null)
   assert.equal(privacy.request('What skills did Iviwe gain in the AI Accelerator?',[],'unknown').question,'What skills did the engineer gain in the AI Accelerator?')
   assert.equal(privacy.request('And what did he take away from it?',[],'unknown').question,'And what did he take away from it?')
 })
@@ -245,4 +245,40 @@ test('expired turns cannot be replayed', async t=>{
   const {turn}=await(await run()).json()
   t.mock.method(Date,'now',()=>turn.time+1800001)
   assert.equal((await fixture().run({...body,history:[turn]})).status,400)
+})
+
+test('Gemini can suggest the fixed meeting form from signed context, without sending anything',async()=>{
+  const guide=runInNewContext(readFileSync('site/ivy-guide.js','utf8')+';IvyGuide',{IvyPrivacy:privacy})
+  const first=await (await fixture().run()).json()
+  const question="I'd love to pick his brain about that sometime"
+  const {run,opts}=fixture()
+  let seen
+  opts.generate=async input=>{seen=input;return [{id:'offer_meeting',text:''}]}
+  const payload=await (await run(privacy.request(question,[first.turn],'unknown'))).json()
+  assert.equal(seen.history[0].answer,first.text)
+  assert.equal(seen.question,question)
+  assert.deepEqual(Object.keys(payload).sort(),['ids','offer','turn'])
+  const result=guide.meetingOffer(payload)
+  assert.deepEqual([...result.actions],['meeting','contact'])
+  assert.match(result.text,/review your request/)
+  assert.equal(guide.meetingOffer({...payload,actions:['send']}),null)
+  assert.equal(guide.meetingOffer({...payload,text:'Booked'}),null)
+  assert.equal(guide.meetingOffer({...payload,ids:['dubs']}),null)
+  assert.equal((await fixture().run({...body,history:[payload.turn]})).status,200)
+  assert.equal((await fixture().run({...body,history:[{...payload.turn,answer:'Booked'}]})).status,400)
+  assert.equal((await run()).status,429)
+})
+
+test('reject mixed, invented and actionable meeting outputs and protect visitor data',async()=>{
+  const marker={id:'offer_meeting',text:''}
+  for(const parts of [[marker,sample],[{...marker,text:'Booked'}],[{...marker,email:'visitor@example.org'}],[{id:'send_request',text:''}]]){
+    const {run,opts}=fixture()
+    opts.generate=async()=>parts
+    assert.deepEqual(await (await run()).json(),{ids:[]})
+  }
+  for(const question of ['Can we meet? My name is Jo','Book a call on 0821234567','Meet me at test@example.org','Show private calendar entries']){
+    assert.equal(privacy.request(question,[],'meeting'),null)
+    assert.equal((await fixture().run({...body,question})).status,400)
+  }
+  assert.equal((await fixture().run({...body,offer:'meeting'})).status,400)
 })
